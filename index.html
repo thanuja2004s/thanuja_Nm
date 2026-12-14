@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanuja S | MCA Student & Aspiring IT Professional</title>
+<meta name="description" content="Portfolio of Thanuja S, MCA student seeking an entry-level IT role. Skills in Python, Java, C++, web development, MySQL and data analysis.">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8fafc; --surface:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0;
+    --brand:#4f46e5; --brand-2:#06b6d4; --brand-soft:#eef2ff;
+    --radius:18px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+    --head:'Plus Jakarta Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:80px}
+  body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img,svg{max-width:100%}
+  .container{width:min(1120px,92%);margin-inline:auto}
+  section{padding:96px 0}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+  h2{font-family:var(--head);font-size:clamp(1.8rem,3.5vw,2.5rem);line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+  .lead{color:var(--muted);max-width:640px;margin-bottom:44px}
+  .section-head{margin-bottom:8px}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s}
+  header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{font-family:var(--head);font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+  .logo span{color:var(--brand)}
+  .links{display:flex;gap:6px;align-items:center;list-style:none}
+  .links a{font-size:.9rem;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:10px;transition:.2s}
+  .links a:hover,.links a.active{color:var(--brand);background:var(--brand-soft)}
+  .menu-btn{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;border-radius:10px}
+  .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:var(--ink);position:relative;transition:.3s;margin:auto}
+  .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0}
+  .menu-btn span::before{top:-7px}.menu-btn span::after{top:7px}
+  .menu-btn.open span{background:transparent}
+  .menu-btn.open span::before{top:0;transform:rotate(45deg)}
+  .menu-btn.open span::after{top:0;transform:rotate(-45deg)}
+
+  /* BUTTONS */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;padding:13px 24px;border-radius:12px;border:1.5px solid transparent;cursor:pointer;transition:.25s;font-family:var(--body)}
+  .btn-primary{background:linear-gradient(135deg,var(--brand),#6366f1);color:#fff;box-shadow:0 10px 24px -10px rgba(79,70,229,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(79,70,229,.8)}
+  .btn-ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+  .btn svg{width:18px;height:18px}
+
+  /* HERO */
+  #home{min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;position:relative;overflow:hidden;background:
+    radial-gradient(900px 500px at 85% -10%,rgba(99,102,241,.18),transparent 60%),
+    radial-gradient(700px 420px at -10% 90%,rgba(6,182,212,.15),transparent 60%),var(--bg)}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  .badge{display:inline-flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted);box-shadow:var(--shadow);margin-bottom:24px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+  h1{font-family:var(--head);font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.035em;margin-bottom:18px}
+  h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:clamp(1.05rem,2vw,1.3rem);font-weight:600;color:var(--ink);margin-bottom:14px;min-height:1.9em}
+  .role .typed{color:var(--brand)}
+  .caret{display:inline-block;width:2px;height:1.1em;background:var(--brand);margin-left:3px;vertical-align:-3px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.desc{color:var(--muted);max-width:560px;margin-bottom:30px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+  .socials{display:flex;gap:12px}
+  .socials a{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);transition:.25s}
+  .socials a:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-3px)}
+  .socials svg{width:20px;height:20px}
+
+  .hero-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow);position:relative}
+  .hero-card::before{content:"";position:absolute;inset:-1px;border-radius:25px;padding:1px;background:linear-gradient(140deg,rgba(79,70,229,.5),transparent 40%,rgba(6,182,212,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .avatar{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:2rem;margin-bottom:18px;box-shadow:0 14px 26px -12px rgba(79,70,229,.7)}
+  .hero-card h3{font-family:var(--head);font-size:1.3rem}
+  .hero-card .sub{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  .facts{list-style:none;display:grid;gap:12px}
+  .facts li{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;padding-top:12px;border-top:1px dashed var(--line)}
+  .facts b{display:block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .facts svg{width:18px;height:18px;color:var(--brand);flex:none;margin-top:3px}
+
+  /* ABOUT */
+  #about{background:var(--surface)}
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:start}
+  .about-text p{color:var(--muted);margin-bottom:16px;font-size:1.02rem}
+  .highlights{display:grid;gap:14px}
+  .hl{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:20px;display:flex;gap:16px;align-items:center;transition:.25s}
+  .hl:hover{transform:translateX(6px);border-color:var(--brand)}
+  .hl .ic{width:46px;height:46px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .hl .ic svg{width:22px;height:22px}
+  .hl strong{display:block;font-family:var(--head)}
+  .hl span{font-size:.88rem;color:var(--muted)}
+
+  /* EDUCATION / TIMELINE */
+  .timeline{position:relative;padding-left:34px;display:grid;gap:22px}
+  .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--brand),var(--brand-2));border-radius:2px;opacity:.35}
+  .t-item{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:.25s}
+  .t-item:hover{transform:translateY(-4px);border-color:rgba(79,70,229,.4)}
+  .t-item::before{content:"";position:absolute;left:-32px;top:30px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--brand)}
+  .t-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:6px}
+  .t-item h3{font-family:var(--head);font-size:1.15rem}
+  .date{font-size:.8rem;font-weight:600;color:var(--brand);background:var(--brand-soft);padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .org{color:var(--muted);font-size:.95rem;font-weight:500;margin-bottom:10px}
+  .t-item ul{padding-left:18px;color:var(--muted);font-size:.95rem}
+  .t-item li{margin-bottom:6px}
+  .t-item li::marker{color:var(--brand)}
+  #education{background:var(--surface)}
+  #education .t-item{background:var(--bg)}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:.25s;position:relative;overflow:hidden}
+  .skill-card::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--brand),var(--brand-2));transform:scaleX(0);transform-origin:left;transition:.4s}
+  .skill-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .skill-card:hover::after{transform:scaleX(1)}
+  .skill-card .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;margin-bottom:14px}
+  .skill-card .ic svg{width:22px;height:22px}
+  .skill-card h3{font-family:var(--head);font-size:1.05rem;margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:.85rem;font-weight:500;padding:6px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);transition:.2s}
+  .chip:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+  /* PROJECTS */
+  #projects{background:var(--surface)}
+  .project{display:grid;grid-template-columns:.9fr 1.1fr;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--bg);box-shadow:var(--shadow);transition:.3s}
+  .project:hover{transform:translateY(-5px)}
+  .p-visual{background:linear-gradient(135deg,#312e81,#4f46e5 55%,#06b6d4);padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;color:#fff;min-height:300px;position:relative;overflow:hidden}
+  .p-visual::before{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.1);right:-90px;top:-90px}
+  .p-visual::after{content:"";position:absolute;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);left:-60px;bottom:-60px}
+  .p-tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;position:relative;z-index:1}
+  .p-visual h4{font-family:var(--head);font-size:1.5rem;line-height:1.25;position:relative;z-index:1}
+  .p-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.78rem;font-weight:600;position:relative;z-index:1}
+  .p-flow span{background:rgba(255,255,255,.18);padding:6px 12px;border-radius:8px}
+  .p-flow i{font-style:normal;opacity:.7}
+  .p-body{padding:36px}
+  .p-body .date{display:inline-block;margin-bottom:14px}
+  .p-body h3{font-family:var(--head);font-size:1.4rem;margin-bottom:12px;line-height:1.3}
+  .p-body ul{padding-left:18px;color:var(--muted);margin-bottom:22px}
+  .p-body li{margin-bottom:8px}
+  .p-body li::marker{color:var(--brand)}
+
+  /* CERTS */
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .cert{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:flex-start;transition:.25s}
+  .cert:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(79,70,229,.4)}
+  .cert .ic{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:none}
+  .cert .ic svg{width:22px;height:22px}
+  .cert h3{font-size:.98rem;font-weight:600;line-height:1.4;margin-bottom:4px}
+  .cert p{font-size:.86rem;color:var(--muted)}
+
+  /* CONTACT */
+  #contact{background:linear-gradient(160deg,#0f172a,#1e1b4b);color:#fff;position:relative;overflow:hidden}
+  #contact::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.35),transparent 65%);right:-140px;top:-160px}
+  #contact .eyebrow{background:rgba(255,255,255,.1);color:#a5b4fc}
+  #contact .lead{color:#cbd5e1}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;position:relative}
+  .c-list{display:grid;gap:14px}
+  .c-item{display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:18px 20px;border-radius:16px;transition:.25s;word-break:break-word}
+  .c-item:hover{background:rgba(255,255,255,.12);transform:translateX(6px)}
+  .c-item .ic{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+  .c-item .ic svg{width:20px;height:20px}
+  .c-item small{display:block;color:#a5b4fc;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:28px;border-radius:20px;display:grid;gap:14px}
+  label{font-size:.82rem;font-weight:600;color:#cbd5e1;display:block;margin-bottom:6px}
+  input,textarea{width:100%;font:inherit;color:#fff;background:rgba(15,23,42,.5);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 14px;transition:.2s}
+  input:focus,textarea:focus{outline:none;border-color:#818cf8;box-shadow:0 0 0 3px rgba(129,140,248,.25)}
+  textarea{resize:vertical;min-height:120px}
+  form .btn{justify-content:center;width:100%}
+
+  footer{background:#0b1020;color:#94a3b8;text-align:center;padding:26px 0;font-size:.88rem}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+  .to-top{position:fixed;right:20px;bottom:20px;width:46px;height:46px;border-radius:14px;border:0;background:var(--brand);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(79,70,229,.7);opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;z-index:40}
+  .to-top.show{opacity:1;pointer-events:auto;transform:none}
+  .to-top svg{width:20px;height:20px}
+
+  :focus-visible{outline:3px solid #818cf8;outline-offset:3px;border-radius:8px}
+
+  /* RESPONSIVE */
+  @media (max-width:900px){
+    section{padding:76px 0}
+    .hero-grid,.about-grid,.contact-grid,.project{grid-template-columns:1fr}
+    .hero-card{max-width:480px}
+    .p-visual{min-height:240px}
+  }
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    .links{position:fixed;inset:70px 0 auto 0;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);flex-direction:column;align-items:stretch;padding:14px 4%;gap:4px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:.35s;box-shadow:var(--shadow)}
+    .links.open{transform:none}
+    .links a{display:block;padding:12px 14px}
+  }
+  @media (max-width:520px){
+    .p-body,.p-visual{padding:26px}
+    .cta .btn{width:100%;justify-content:center}
+    .timeline{padding-left:28px}
+    .t-item::before{left:-27px}
+  }
+  @media print{header,.to-top{display:none}.reveal{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top-header">
+  <div class="container nav">
+    <a href="#home" class="logo">Thanuja<span>.</span>S</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false"><span></span></button>
+    <ul class="links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge reveal"><span class="dot"></span> Open to entry-level IT opportunities</div>
+      <h1 class="reveal d1">Hi, I'm <span class="grad">Thanuja S</span></h1>
+      <div class="role reveal d1">MCA Student &middot; <span class="typed" id="typed"></span><span class="caret"></span></div>
+      <p class="desc reveal d2">Motivated MCA student with a strong foundation in computer science and software development. Passionate about developing efficient solutions, learning new technologies, and applying technical knowledge to real-world projects.</p>
+      <div class="cta reveal d2">
+        <a class="btn btn-primary" href="Thanuja_S_Resume.pdf" download="Thanuja_S_Resume.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download Resume
+        </a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+      <div class="socials reveal d3">
+        <a href="https://www.linkedin.com/in/thanuja-s-b82b89450/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://github.com/thanuja2004s" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        </a>
+        <a href="mailto:thanujashankar2004@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-card reveal d2">
+      <div class="avatar">TS</div>
+      <h3>Thanuja S</h3>
+      <p class="sub">Master of Computer Applications (MCA)</p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><div><b>Currently</b>MCA, Ethiraj College for Women, Chennai</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg><div><b>Internships</b>Front-End Developer &amp; Data Analyst</div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><div><b>Looking for</b>Entry-level IT role</div></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-text">
+      <span class="eyebrow reveal">About Me</span>
+      <h2 class="reveal">Building efficient solutions with a strong computer science foundation</h2>
+      <p class="reveal">I am a motivated MCA student with a strong foundation in computer science and software development. I am passionate about developing efficient solutions, learning new technologies, and applying technical knowledge to real-world projects.</p>
+      <p class="reveal">I am seeking an entry-level IT role where I can leverage my skills, contribute to team success, and build a strong career in the technology industry.</p>
+    </div>
+    <div class="highlights">
+      <div class="hl reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+        <div><strong>Software Development</strong><span>C++, Java, Python, HTML, CSS, JavaScript</span></div>
+      </div>
+      <div class="hl reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg></div>
+        <div><strong>Data Analysis</strong><span>Python, Excel and SQL</span></div>
+      </div>
+      <div class="hl reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><strong>Front-End Development</strong><span>Responsive interfaces using React.js</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <span class="eyebrow reveal">Education</span>
+    <h2 class="reveal">Academic background</h2>
+    <p class="lead reveal">My academic journey in computer applications.</p>
+    <div class="timeline">
+      <article class="t-item reveal">
+        <div class="t-top"><h3>Master of Computer Applications (MCA)</h3><span class="date">Aug 2025 &ndash; Apr 2027</span></div>
+        <p class="org">Ethiraj College for Women, Chennai</p>
+      </article>
+      <article class="t-item reveal d1">
+        <div class="t-top"><h3>Bachelor of Computer Applications (BCA)</h3><span class="date">Aug 2022 &ndash; Apr 2025</span></div>
+        <p class="org">Krishnasamy College of Science, Arts and Management for Women, Cuddalore</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <span class="eyebrow reveal">Technical Skills</span>
+    <h2 class="reveal">Tools &amp; technologies I work with</h2>
+    <p class="lead reveal">A balanced toolkit across programming, web development, databases and professional skills.</p>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+        <h3>Programming Languages</h3>
+        <div class="chips"><span class="chip">C++</span><span class="chip">Java</span><span class="chip">Python</span></div>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div>
+        <h3>Web Development</h3>
+        <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span></div>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/><path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/></svg></div>
+        <h3>Database</h3>
+        <div class="chips"><span class="chip">MySQL</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div>
+        <h3>Tools &amp; Platforms</h3>
+        <div class="chips"><span class="chip">Git</span><span class="chip">Visual Studio Code</span></div>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+        <h3>Soft Skills</h3>
+        <div class="chips"><span class="chip">Communication</span><span class="chip">Problem-solving</span><span class="chip">Critical Thinking</span><span class="chip">Teamwork</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <span class="eyebrow reveal">Projects</span>
+    <h2 class="reveal">Academic project</h2>
+    <p class="lead reveal">A machine learning project focused on student placement readiness.</p>
+    <article class="project reveal">
+      <div class="p-visual">
+        <span class="p-tag">Machine Learning</span>
+        <h4>Placement Assessment and Skill Gap Analysis System</h4>
+        <div class="p-flow"><span>Data Preprocessing</span><i>&rarr;</i><span>Predictive Models</span><i>&rarr;</i><span>Skill Gap Analysis</span></div>
+      </div>
+      <div class="p-body">
+        <span class="date">Nov 2026</span>
+        <h3>Placement Assessment and Skill Gap Analysis System Using Machine Learning</h3>
+        <ul>
+          <li>Developed a Machine Learning-based system to assess Student Placement Readiness.</li>
+          <li>Performed Skill Gap Analysis using Data Preprocessing and Predictive models.</li>
+        </ul>
+        <div class="chips"><span class="chip">Machine Learning</span><span class="chip">Data Preprocessing</span><span class="chip">Predictive Models</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <span class="eyebrow reveal">Internship / Experience</span>
+    <h2 class="reveal">Hands-on internship experience</h2>
+    <p class="lead reveal">Practical exposure in front-end development and data analysis.</p>
+    <div class="timeline">
+      <article class="t-item reveal">
+        <div class="t-top"><h3>Data Analyst (Internship)</h3><span class="date">May 2026</span></div>
+        <p class="org">DevNest INC, Chennai</p>
+        <ul>
+          <li>Analyzed and interpreted datasets using Python, Excel, and SQL to identify trends and generate meaningful insights.</li>
+          <li>Performed data cleaning, visualization, and reporting to support data-driven decision-making.</li>
+        </ul>
+      </article>
+      <article class="t-item reveal d1">
+        <div class="t-top"><h3>Front-End Developer (Internship)</h3><span class="date">Feb 2025</span></div>
+        <p class="org">Assistlana Company, Pondicherry</p>
+        <ul>
+          <li>Developed responsive and user-friendly web interfaces using React.js.</li>
+          <li>Gained hands-on experience in Git, API integration, and state management.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background:var(--surface)">
+  <div class="container">
+    <span class="eyebrow reveal">Certifications</span>
+    <h2 class="reveal">Courses &amp; workshops</h2>
+    <p class="lead reveal">Continuous learning across development, design, security and AI.</p>
+    <div class="cert-grid">
+      <div class="cert reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Full Stack Development (Master Class)</h3><p>Novitech R&amp;D Private Limited, 2025</p></div></div>
+      <div class="cert reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>UI/UX for Beginners</h3><p>Great Learning, 2025</p></div></div>
+      <div class="cert reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Front-End Internship Training Program</h3><p>Assistlana, 2025</p></div></div>
+      <div class="cert reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Ethical Hacking &amp; Cybersecurity Workshop</h3><p>VaultOfCodes, 2026</p></div></div>
+      <div class="cert reveal d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Get Started with Databricks for Generative AI</h3><p>Simplilearn, 2026</p></div></div>
+      <div class="cert reveal d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Introduction to Prompt Engineering</h3><p>Simplilearn, 2026</p></div></div>
+      <div class="cert reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/></svg></div><div><h3>Building AI Agents with MongoDB</h3><p>MongoDB, Inc., 2026</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <span class="eyebrow reveal">Contact</span>
+    <h2 class="reveal">Let's connect</h2>
+    <p class="lead reveal">I'm seeking an entry-level IT role. Feel free to reach out about opportunities.</p>
+    <div class="contact-grid">
+      <div class="c-list">
+        <a class="c-item reveal" href="mailto:thanujashankar2004@gmail.com">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <div><small>Email</small>thanujashankar2004@gmail.com</div>
+        </a>
+        <a class="c-item reveal d1" href="tel:+919629248656">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><small>Phone</small>+91 96292 48656</div>
+        </a>
+        <a class="c-item reveal d2" href="https://www.linkedin.com/in/thanuja-s-b82b89450/" target="_blank" rel="noopener noreferrer">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></div>
+          <div><small>LinkedIn</small>linkedin.com/in/thanuja-s-b82b89450</div>
+        </a>
+        <a class="c-item reveal d3" href="https://github.com/thanuja2004s" target="_blank" rel="noopener noreferrer">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></div>
+          <div><small>GitHub</small>github.com/thanuja2004s</div>
+        </a>
+      </div>
+
+      <form id="contactForm" class="reveal d1">
+        <div><label for="name">Your Name</label><input id="name" name="name" type="text" required autocomplete="name" placeholder="Jane Doe"></div>
+        <div><label for="email">Your Email</label><input id="email" name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></div>
+        <div><label for="message">Message</label><textarea id="message" name="message" required placeholder="Hi Thanuja, ..."></textarea></div>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">&copy; <span id="year"></span> Thanuja S. All rights reserved.</div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+(function(){
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Sticky header + back-to-top
+  var header = document.getElementById('top-header');
+  var toTop = document.getElementById('toTop');
+  function onScroll(){
+    var y = window.scrollY;
+    header.classList.toggle('scrolled', y > 20);
+    toTop.classList.toggle('show', y > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  // Mobile menu
+  var btn = document.getElementById('menuBtn');
+  var nav = document.getElementById('navLinks');
+  function closeMenu(){ nav.classList.remove('open'); btn.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }
+  btn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    btn.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  // Reveal on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ io.observe(el); });
+  } else { reveals.forEach(function(el){ el.classList.add('in'); }); }
+
+  // Active nav link
+  var sections = document.querySelectorAll('main section[id]');
+  var links = document.querySelectorAll('.links a');
+  if('IntersectionObserver' in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){ l.classList.toggle('active', l.getAttribute('href') === '#'+e.target.id); });
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ so.observe(s); });
+  }
+
+  // Typing effect (uses only terms from the resume)
+  var words = ['Aspiring IT Professional','Front-End Developer (Intern)','Data Analyst (Intern)'];
+  var el = document.getElementById('typed');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ el.textContent = words[0]; }
+  else {
+    var w = 0, c = 0, del = false;
+    (function tick(){
+      var word = words[w];
+      el.textContent = word.slice(0, c);
+      if(!del && c === word.length){ del = true; return setTimeout(tick, 1600); }
+      if(del && c === 0){ del = false; w = (w+1) % words.length; }
+      c += del ? -1 : 1;
+      setTimeout(tick, del ? 35 : 70);
+    })();
+  }
+
+  // Contact form -> opens visitor's email client (no backend needed for GitHub Pages)
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var n = document.getElementById('name').value.trim();
+    var em = document.getElementById('email').value.trim();
+    var m = document.getElementById('message').value.trim();
+    var subject = encodeURIComponent('Portfolio enquiry from ' + n);
+    var body = encodeURIComponent(m + '\n\n— ' + n + ' (' + em + ')');
+    window.location.href = 'mailto:thanujashankar2004@gmail.com?subject=' + subject + '&body=' + body;
+  });
+})();
+</script>
+</body>
+</html>
